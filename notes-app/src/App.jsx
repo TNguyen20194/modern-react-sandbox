@@ -1,15 +1,17 @@
-import { NotebookPen } from "lucide-react";
 import NoteForm from "./components/NoteForm";
+import { useState } from "react";
+import NoteList from "./components/NoteList";
 
 const App = () => {
+  const [notes, setNotes] = useState([]);
+
   return (
     <div className="max-w-lg mx-auto mt-10 p-6 bg-gray-100 rounded-lg shadow-lg">
-      <div className="flex items-center justify-center gap-2">
-        <NotebookPen />
-        <h2 className="text-2xl font-bold text-center">Notes App</h2>
-      </div>
+      <h2 className="text-2xl font-bold text-center mb-4"> 📝 Notes App</h2>
 
-      <NoteForm />
+      <NoteForm notes={notes} setNotes={setNotes} />
+
+      <NoteList notes={notes} />
     </div>
   );
 };
