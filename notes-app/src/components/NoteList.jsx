@@ -1,6 +1,6 @@
 import Note from "./Note";
 
-const NoteList = ({ notes, deleteNote, borderColors }) => {
+const NoteList = ({ notes, deleteNote }) => {
   if (notes.length === 0) {
     return <p className="text-center text-gray500">No Notes Yet</p>;
   }
@@ -8,12 +8,7 @@ const NoteList = ({ notes, deleteNote, borderColors }) => {
   return (
     <div className="space-y-4">
       {notes.map((note) => (
-        <Note
-          key={note.id}
-          note={note}
-          deleteNote={deleteNote}
-          borderColors={borderColors}
-        />
+        <Note key={note.id} note={note} deleteNote={deleteNote} />
       ))}
     </div>
   );

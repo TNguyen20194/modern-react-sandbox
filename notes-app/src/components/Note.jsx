@@ -1,4 +1,10 @@
-const Note = ({ note, deleteNote, borderColors }) => {
+const borderColors = {
+  High: "border-l-red-600",
+  Medium: "border-l-orange-500",
+  Low: "border-l-green-600",
+};
+
+const Note = ({ note, deleteNote }) => {
   return (
     <div
       key={note.id}

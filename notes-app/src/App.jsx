@@ -13,12 +13,6 @@ const App = () => {
     localStorage.setItem("notes", JSON.stringify(notes));
   }, [notes]);
 
-  const borderColors = {
-    High: "border-l-red-600",
-    Medium: "border-l-orange-500",
-    Low: "border-l-green-600",
-  };
-
   const deleteNote = (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this note?"
@@ -35,11 +29,7 @@ const App = () => {
 
       <NoteForm notes={notes} setNotes={setNotes} />
 
-      <NoteList
-        notes={notes}
-        deleteNote={deleteNote}
-        borderColors={borderColors}
-      />
+      <NoteList notes={notes} deleteNote={deleteNote} />
     </div>
   );
 };
