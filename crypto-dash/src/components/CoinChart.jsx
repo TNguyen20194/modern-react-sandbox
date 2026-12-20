@@ -24,7 +24,7 @@ ChartJS.register(
 const API_URL = import.meta.env.VITE_COIN_API_URL;
 
 const CoinChart = ({ coinId }) => {
-  const [chartData, setChartData] = useState(true);
+  const [chartData, setChartData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
